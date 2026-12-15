@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /celebrities/{celebrityId} {
+      allow read: if resource.data.profileStatus == "published";
+      allow write: if false;
+    }
+
+    match /celebrityStats/{statId} {
+      allow read: if resource.data.reviewStatus in ["verified", "estimated"]
+        && resource.data.publicationStatus == "published";
+      allow write: if false;
+    }
+
+    match /sources/{sourceId} {
+      allow read: if resource.data.public == true;
+      allow write: if false;
+    }
+
+    match /articles/{articleId} {
+      allow read: if resource.data.publicationStatus == "published";
+      allow write: if false;
+    }
+
+    match /comparisons/{comparisonId} {
+      allow read: if resource.data.visibility == "public";
+      allow write: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid) && !request.resource.data.keys().hasAny(["role"]);
+      allow update: if signedInAs(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(["role"]);
+      allow delete: if false;
+
+      match /favorites/{favoriteId} {
+        allow read, write: if signedInAs(uid);
+      }
+
+      match /savedComparisons/{comparisonId} {
+        allow read, write: if signedInAs(uid);
+      }
+
+      match /conversations/{conversationId} {
+        allow read, write: if signedInAs(uid);
+
+        match /messages/{messageId} {
+          allow read, write: if signedInAs(uid);
+        }
+      }
+    }
+
+    match /matchups/{matchupId} {
+      allow read: if resource.data.status == "open";
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
