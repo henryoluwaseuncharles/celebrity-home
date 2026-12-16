@@ -477,9 +477,124 @@ export const articles: Article[] = [
     publishedAt: "2026-05-14",
     updatedAt: "2026-05-14",
     sourceIds: ["s-fenty", "s-davido-site", "s-burna-site"],
-    seoTitle: "Celebrity business ventures explained | Cele",
+    seoTitle: "Celebrity business ventures explained | Celebrity Home",
     seoDescription: "How to evaluate publicly documented celebrity businesses and ventures.",
   },
+  {
+    id: "a4",
+    title: "What makes a music career last beyond a breakout hit",
+    slug: "what-makes-a-music-career-last",
+    excerpt: "Longevity in music usually comes from more than one moment. Here is a practical way to read an artist's career arc.",
+    body: [
+      "A breakout hit can introduce an artist to the world, but longevity is usually built through consistency, evolving sound, and a clear creative identity. Fans stay when there is a catalog to return to, not just one viral moment.",
+      "Looking at artists like Beyoncé, Wizkid, and Burna Boy shows different versions of this pattern. Some careers grow through reinvention, others through steady output and live performance, and many through a mix of both.",
+      "When reading a career story, focus on documented milestones: releases, performances, awards, collaborations, and business moves. Avoid treating rumors or social-media chatter as proof. A good profile separates what is confirmed from what is only reported."
+    ],
+    category: "Career breakdowns",
+    tags: ["Music", "Career", "Longevity", "Artists"],
+    celebrityIds: ["beyonce", "wizkid", "burna-boy"],
+    coverImage: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=80",
+    imageAttribution: "Photo: Unsplash (illustrative editorial image)",
+    author: "Celebrity Home Editorial (sample)",
+    publicationStatus: "published",
+    publishedAt: "2026-05-16",
+    updatedAt: "2026-05-16",
+    sourceIds: ["s-beyonce-grammy", "s-wizkid-grammy", "s-burna-grammy"],
+    seoTitle: "What makes a music career last | Celebrity Home",
+    seoDescription: "A sourced, practical look at what helps musicians build long-term careers."
+  },
+  {
+    id: "a5",
+    title: "How to compare two public figures fairly",
+    slug: "how-to-compare-public-figures-fairly",
+    excerpt: "A fair comparison uses the same yardstick, clear dates, and context for what the numbers actually mean.",
+    body: [
+      "Comparisons are useful when they are specific. Instead of asking who is simply better, ask what you are comparing: awards, years active, documented ventures, or cultural impact. Different categories need different evidence.",
+      "The biggest mistake is treating missing data as zero. If a net worth figure is unavailable or unverified, the honest answer is unknown. If a number is an estimate, it should be labeled with a date and method.",
+      "A fair comparison also avoids declaring an overall winner when the metrics measure different things. Side-by-side context helps readers decide what matters to them without turning uncertainty into a fake score."
+    ],
+    category: "Guides",
+    tags: ["Comparison", "Methodology", "Profiles"],
+    celebrityIds: ["wizkid", "davido", "cristiano-ronaldo", "lionel-messi"],
+    coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
+    imageAttribution: "Photo: Unsplash (illustrative editorial image)",
+    author: "Celebrity Home Editorial (sample)",
+    publicationStatus: "published",
+    publishedAt: "2026-05-18",
+    updatedAt: "2026-05-18",
+    sourceIds: ["s-wiki-general", "s-messi-fifa"],
+    seoTitle: "How to compare public figures fairly | Celebrity Home",
+    seoDescription: "A simple guide to fair, evidence-aware celebrity comparisons."
+  },
+  {
+    id: "a6",
+    title: "Athletes as global brands: what is documented and what is hype",
+    slug: "athletes-as-global-brands",
+    excerpt: "Sporting greatness is measurable on the field. Business influence needs its own evidence.",
+    body: [
+      "Elite athletes often become global brands, but the two things are not the same. Match results, titles, and official records can be documented clearly. Brand value, endorsements, and private wealth are often estimates unless a company or regulator publishes figures.",
+      "Cristiano Ronaldo and Lionel Messi are useful examples because their on-field achievements are widely documented, while wealth figures vary by source and date. The right approach is to keep career records and financial estimates in separate buckets.",
+      "For readers, the key question is simple: where did this claim come from? A sourced profile should make that answer easy to find."
+    ],
+    category: "Sports culture",
+    tags: ["Sports", "Football", "Brand", "Methodology"],
+    celebrityIds: ["cristiano-ronaldo", "lionel-messi"],
+    coverImage: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1400&q=80",
+    imageAttribution: "Photo: Unsplash (illustrative editorial image)",
+    author: "Celebrity Home Editorial (sample)",
+    publicationStatus: "published",
+    publishedAt: "2026-05-20",
+    updatedAt: "2026-05-20",
+    sourceIds: ["s-ronaldo-site", "s-messi-site", "s-messi-fifa"],
+    seoTitle: "Athletes as global brands | Celebrity Home",
+    seoDescription: "How to separate documented sports achievements from brand and wealth hype."
+  },
+  {
+    id: "a7",
+    title: "Nollywood's box-office era: why producers matter as much as stars",
+    slug: "nollywood-box-office-era-producers",
+    excerpt: "Modern Nollywood success stories often belong to people who can both perform and produce.",
+    body: [
+      "Nollywood's recent box-office growth has highlighted a powerful career model: the multi-hyphenate creator. Actors who also direct, produce, or build production companies can shape projects from idea to screen.",
+      "Funke Akindele's career is a useful example in public discussions because it spans acting, filmmaking, and franchise-building. The broader lesson is not about one number or one weekend; it is about sustained audience trust and repeatable work.",
+      "When covering film success, the most reliable details are credits, official release information, and verifiable awards. Revenue headlines should be handled carefully unless backed by transparent reporting."
+    ],
+    category: "Film & TV",
+    tags: ["Nollywood", "Film", "Producers", "Nigeria"],
+    celebrityIds: ["funke-akindele"],
+    coverImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1400&q=80",
+    imageAttribution: "Photo: Unsplash (illustrative editorial image)",
+    author: "Celebrity Home Editorial (sample)",
+    publicationStatus: "published",
+    publishedAt: "2026-05-22",
+    updatedAt: "2026-05-22",
+    sourceIds: ["s-funke-imdb"],
+    seoTitle: "Nollywood's box-office era | Celebrity Home",
+    seoDescription: "Why producer-performers are shaping Nollywood's box-office era."
+  },
+  {
+    id: "a8",
+    title: "Reading fame responsibly in the age of viral claims",
+    slug: "reading-fame-responsibly-viral-claims",
+    excerpt: "Viral posts move fast. A reliable profile slows down and checks the source.",
+    body: [
+      "Celebrity news moves quickly, and viral claims often outrun verification. A name, screenshot, or quote can spread widely before anyone confirms where it came from.",
+      "A responsible reader looks for a few basics: who published the claim, when it was published, whether a primary source exists, and whether other reliable outlets confirm it. If those pieces are missing, caution is the right response.",
+      "Celebrity Home is built around that habit. Profiles and stories should make room for context, show sources, and clearly mark estimates or unknowns. That makes culture coverage more useful and less noisy."
+    ],
+    category: "Guides",
+    tags: ["Media literacy", "Sources", "Culture"],
+    celebrityIds: ["tems", "davido", "mrbeast"],
+    coverImage: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=80",
+    imageAttribution: "Photo: Unsplash (illustrative editorial image)",
+    author: "Celebrity Home Editorial (sample)",
+    publicationStatus: "published",
+    publishedAt: "2026-05-24",
+    updatedAt: "2026-05-24",
+    sourceIds: ["s-wiki-general", "s-davido-site", "s-tems-site"],
+    seoTitle: "Reading fame responsibly | Celebrity Home",
+    seoDescription: "A practical guide to checking viral celebrity claims and sources."
+  }
 ];
 
 export const matchups: Matchup[] = [

@@ -748,25 +748,35 @@ function EmptyRank({ basis }: { basis: string }) {
 function StoriesPage() {
   useSeo("Stories", "Career breakdowns, success stories, and sourced entertainment context.");
   const [cat, setCat] = useState("");
+  const [q, setQ] = useState("");
   const cats = [...new Set(seedArticles.map((a) => a.category))];
-  const list = seedArticles.filter((a) => a.publicationStatus === "published" && (!cat || a.category === cat));
+  const list = seedArticles.filter((a) => {
+    if (a.publicationStatus !== "published") return false;
+    if (cat && a.category !== cat) return false;
+    if (!q.trim()) return true;
+    const hay = `${a.title} ${a.excerpt} ${a.category} ${a.tags.join(" ")} ${a.body.join(" ")}`.toLowerCase();
+    return hay.includes(q.trim().toLowerCase());
+  });
   return (
     <>
       <main className="page-shell stories-page">
-        <div className="page-intro"><span className="eyebrow">THE JOURNAL / EDITORIAL</span><h1>Culture has<br /><em>a backstory.</em></h1><p>Career breakdowns, success stories, and sourced context. Sample editorial content for demonstration.</p></div>
+        <div className="page-intro"><span className="eyebrow">THE JOURNAL / EDITORIAL</span><h1>Culture has<br /><em>a backstory.</em></h1><p>Career breakdowns, success stories, and sourced context. Read, search, and explore.</p></div>
+        <div className="directory-toolbar" style={{ marginBottom: 18 }}>
+          <div className="directory-search" role="search"><Search size={18} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search stories, people, or topics" aria-label="Search stories" /></div>
+        </div>
         <div className="ranking-filter-bar" style={{ marginBottom: 24 }}>
           <span>CATEGORY</span>
           <button className={!cat ? "rank-tab active" : "rank-tab"} onClick={() => setCat("")}>All</button>
           {cats.map((c) => <button key={c} className={cat === c ? "rank-tab active" : "rank-tab"} onClick={() => setCat(c)}>{c}</button>)}
         </div>
-        <div className="story-grid story-grid-page">
+        {list.length ? <div className="story-grid story-grid-page">
           {list.map((article, index) => (
             <Link to={`/stories/${article.slug}`} className={`story-card story-${(index % 3) + 1}`} key={article.id}>
               <div className="story-image" style={{ backgroundImage: `url("${article.coverImage}")` }} />
-              <div className="story-info"><span className="eyebrow">{article.category.toUpperCase()}</span><h3>{article.title}</h3><p>{article.excerpt}</p><span className="story-date">{fmtDate(article.publishedAt)} Â· {article.author}</span></div>
+              <div className="story-info"><span className="eyebrow">{article.category.toUpperCase()}</span><h3>{article.title}</h3><p>{article.excerpt}</p><span className="story-date">{fmtDate(article.publishedAt)} · {article.author}</span></div>
             </Link>
           ))}
-        </div>
+        </div> : <div className="empty-state"><Search size={23} /><h2>No stories found</h2><p>Try a different search or clear the category filter.</p><button className="button button-outline" onClick={() => { setQ(""); setCat(""); }}>Clear filters</button></div>}
         <div className="editorial-note"><span className="eyebrow">EDITORIAL PROMISE</span><h2>Facts first. Context always.</h2><p>Published stories include editorial attribution, publication dates, linked sources, and a correction path. This demo includes sample articles with source references â€” not live news scraping.</p></div>
       </main>
       <Footer />
