@@ -388,7 +388,7 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 650px) {
   .site-header { height: 65px; }
   .nav-wrap { width: calc(100% - 36px); gap: 12px; }
-  .wordmark { font-size: 22px; }
+  .wordmark { font-size: 18px; }
   .nav-search { width: 36px; border: 0; }
   .nav-search input { width: 0; padding: 0; }
   .nav-search:focus-within { position: absolute; z-index: 1; left: 17px; right: 120px; width: auto; padding: 9px 10px; border: 1px solid var(--gold); background: var(--ink); }
@@ -672,3 +672,4 @@ h1, h2, h3, p { margin-top: 0; }
   [data-theme="light"] .main-nav{background:var(--bg-soft)}
   [data-theme="light"] .nav-search:focus-within{background:var(--bg)}
 }
+

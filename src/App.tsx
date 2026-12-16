@@ -66,7 +66,7 @@ function Header({ user, theme, onToggleTheme }: { user: FbUser | null; theme: "l
   return (
     <header className="site-header">
       <div className="nav-wrap">
-        <Link to="/" className="wordmark" aria-label="Cele home"><span className="wordmark-icon">c</span>cele<span className="wordmark-period">.</span></Link>
+        <Link to="/" className="wordmark" aria-label="Celebrity Home"><span className="wordmark-icon">C</span>elebrity Home</Link>
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
           <Link to="/discover">Discover</Link>
           <Link to="/compare">Compare</Link>
@@ -98,16 +98,16 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div>
-          <Link to="/" className="wordmark"><span className="wordmark-icon">c</span>cele<span className="wordmark-period">.</span></Link>
+          <Link to="/" className="wordmark"><span className="wordmark-icon">C</span>elebrity Home</Link>
           <p>Culture, with context.<br />A premium celebrity discovery and research platform.</p>
         </div>
         <div className="footer-links">
           <div><b>Explore</b><Link to="/discover">Discover</Link><Link to="/compare">Compare</Link><Link to="/rankings">Rankings</Link></div>
-          <div><b>About</b><Link to="/stories">Stories</Link><Link to="/assistant">AI assistant</Link><Link to="/about">About Cele</Link></div>
+          <div><b>About</b><Link to="/stories">Stories</Link><Link to="/assistant">AI assistant</Link><Link to="/about">About Celebrity Home</Link></div>
           <div><b>Information</b><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href="mailto:corrections@cele.example">Corrections</a></div>
         </div>
       </div>
-      <div className="footer-bottom"><span>Â© {new Date().getFullYear()} Cele. Independent and in progress.</span><span>Sample data is clearly identified. Estimates are not audited financial facts.</span></div>
+      <div className="footer-bottom"><span>Â© {new Date().getFullYear()} Celebrity Home. Independent and in progress.</span><span>Sample data is clearly identified. Estimates are not audited financial facts.</span></div>
     </footer>
   );
 }
@@ -262,7 +262,7 @@ function HomePage() {
         </section>
 
         <section className="content-section homepage-note">
-          <div><span className="eyebrow">THE CELE STANDARD</span><h2>Not louder.<br /><em>More thoughtful.</em></h2></div>
+          <div><span className="eyebrow">THE CELEBRITY HOME STANDARD</span><h2>Not louder.<br /><em>More thoughtful.</em></h2></div>
           <p>Public figures deserve accurate context, not another unsourced ranking. We keep sources close, label estimates, and say when we don't know.</p>
           <Link to="/about" className="text-link">Our approach <ArrowRight size={15} /></Link>
         </section>
@@ -913,7 +913,7 @@ function AssistantPage({ user }: { user: FbUser | null }) {
               </div>
             ) : messages.map((m) => (
               <div className={`chat-message ${m.role}`} key={m.id}>
-                <span className="message-author">{m.role === "user" ? "YOU" : "CELE ASSISTANT"}</span>
+                <span className="message-author">{m.role === "user" ? "YOU" : "CELEBRITY HOME ASSISTANT"}</span>
                 <p style={{ whiteSpace: "pre-wrap" }}>{m.content}</p>
                 {m.citations && m.citations.length > 0 && (
                   <div className="chat-citations"><b>Sources</b>{m.citations.map((c, i) => <span key={i}>{c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.label}</a> : c.label}{c.publisher ? ` â€” ${c.publisher}` : ""}</span>)}</div>
@@ -986,7 +986,7 @@ function LoginPage({ user }: { user: FbUser | null }) {
     <>
       <main className="auth-page page-shell">
         <div className="auth-card">
-          <span className="eyebrow">YOUR CELE ACCOUNT</span>
+          <span className="eyebrow">YOUR CELEBRITY HOME ACCOUNT</span>
           <h1>{mode === "login" ? "Welcome back." : "Make yourself at home."}</h1>
           <p>Save profiles, comparisons, and conversations.</p>
           <form onSubmit={(e) => void submit(e)}>
@@ -1222,7 +1222,7 @@ function AdminPage({ user }: { user: FbUser | null }) {
 /* -------------------- INFO / 404 -------------------- */
 function InfoPage({ page }: { page: "about" | "privacy" | "terms" }) {
   const content = {
-    about: { title: "About", heading: "Culture, with context.", body: "Cele is a premium celebrity discovery, intelligence, and comparison platform. We combine profiles, sourced editorial context, side-by-side comparisons, and a cautious AI assistant. We label estimates, show sources, and say when information is unavailable. This build includes sample data for demonstration." },
+    about: { title: "About", heading: "Culture, with context.", body: "Celebrity Home is a premium celebrity discovery, intelligence, and comparison platform. We combine profiles, sourced editorial context, side-by-side comparisons, and a cautious AI assistant. We label estimates, show sources, and say when information is unavailable. This build includes sample data for demonstration." },
     privacy: { title: "Privacy", heading: "Privacy matters.", body: "This demo does not run analytics trackers. If Firebase is configured, account data (email, favorites, saved comparisons, saved conversations) is stored in your Firebase project and protected by Firestore security rules. Guest AI conversations are not saved. A production launch should include a reviewed privacy policy, data retention policy, and a full account-data deletion workflow. Contact: privacy@cele.example." },
     terms: { title: "Terms", heading: "Use responsibly.", body: "Cele provides editorial/sample information for demonstration. Profile details, net worth figures, and rankings may be incomplete or estimated and must not be treated as audited financial, legal, or professional advice. Users must not submit unlawful or abusive content. A production launch requires finalized terms reviewed for your jurisdiction." },
   }[page];
@@ -1310,6 +1310,8 @@ export default function App() {
     </div>
   );
 }
+
+
 
 
 

@@ -1,6 +1,6 @@
-﻿# Cele — Celebrity, in context
+﻿# Celebrity Home
 
-A premium, responsive celebrity discovery, intelligence, and comparison web app built with React, Vite, TypeScript, and Tailwind CSS. It includes celebrity profiles, side-by-side comparison, rankings, editorial stories, an AI assistant endpoint (demo-safe), Firebase-ready auth/data integration, and admin/dashboard scaffolding.
+Celebrity Home is a premium, responsive celebrity discovery, intelligence, and comparison web app built with React, Vite, TypeScript, and Tailwind CSS. It includes celebrity profiles, side-by-side comparison, rankings, editorial stories, an AI assistant endpoint (demo-safe), Firebase-ready auth/data integration, and admin/dashboard scaffolding.
 
 > **Status:** working MVP/demo with sample data. External services (Firebase, AI provider, research provider) are optional and require configuration. No secrets are included.
 
@@ -138,3 +138,4 @@ Set server-side env vars (Vercel Project Settings or local server env):
 Deploy to **Vercel** (recommended). `vercel.json` rewrites `/api/*` to serverless functions and SPA routes to `index.html`.
 
 Set env vars in Vercel project settings (server-only vars must NOT use `VITE_` prefix). After deploy, update `sitemap.xml`/canonical URLs to your real domain.
+

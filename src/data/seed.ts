@@ -1,4 +1,4 @@
-import type { Article, Celebrity, CelebrityStat, Matchup, Source } from "../types";
+﻿import type { Article, Celebrity, CelebrityStat, Matchup, Source } from "../types";
 
 export const sources: Source[] = [
   { id: "s-tems-site", title: "Tems official website", publisher: "Tems", url: "https://www.leadingvibe.com/", sourceType: "official", accessedAt: "2026-05-15", relevantClaims: ["official presence", "career information"] },
@@ -426,7 +426,7 @@ export const articles: Article[] = [
     celebrityIds: ["wizkid", "davido", "burna-boy", "tems"],
     coverImage: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80",
     imageAttribution: "Photo: Unsplash (illustrative editorial image)",
-    author: "Cele Editorial (sample)",
+    author: "Celebrity Home Editorial (sample)",
     publicationStatus: "published",
     publishedAt: "2026-05-10",
     updatedAt: "2026-05-10",
@@ -449,7 +449,7 @@ export const articles: Article[] = [
     celebrityIds: ["rihanna", "mrbeast", "davido"],
     coverImage: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1400&q=80",
     imageAttribution: "Photo: Unsplash (illustrative editorial image)",
-    author: "Cele Editorial (sample)",
+    author: "Celebrity Home Editorial (sample)",
     publicationStatus: "published",
     publishedAt: "2026-05-12",
     updatedAt: "2026-05-12",
@@ -472,7 +472,7 @@ export const articles: Article[] = [
     celebrityIds: ["rihanna", "davido", "burna-boy"],
     coverImage: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1400&q=80",
     imageAttribution: "Photo: Unsplash (illustrative editorial image)",
-    author: "Cele Editorial (sample)",
+    author: "Celebrity Home Editorial (sample)",
     publicationStatus: "published",
     publishedAt: "2026-05-14",
     updatedAt: "2026-05-14",
@@ -487,3 +487,4 @@ export const matchups: Matchup[] = [
   { id: "m-burna-wizkid", celebrityAId: "burna-boy", celebrityBId: "wizkid", voteCounts: { a: 98, b: 109 }, status: "open", createdAt: "2026-05-01T00:00:00Z" },
   { id: "m-messi-ronaldo", celebrityAId: "lionel-messi", celebrityBId: "cristiano-ronaldo", voteCounts: { a: 340, b: 332 }, status: "open", createdAt: "2026-05-01T00:00:00Z" },
 ];
+
