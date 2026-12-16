@@ -2,7 +2,7 @@
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeftRight, ArrowRight, Bookmark, ChevronDown, CircleHelp,
-  Compass, ExternalLink, Filter, LogOut, Menu, MessageCircle, Search, Send, Sparkles,
+  Compass, ExternalLink, Filter, LogOut, Menu, MessageCircle, Moon, Search, Send, Sparkles, Sun,
   Trash2, X,
 } from "lucide-react";
 import {
@@ -53,7 +53,7 @@ function ProfileMark({ person, className = "" }: { person: Celebrity; className?
 }
 
 /* -------------------- layout -------------------- */
-function Header({ user }: { user: FbUser | null }) {
+function Header({ user, theme, onToggleTheme }: { user: FbUser | null; theme: "light" | "dark"; onToggleTheme: () => void }) {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -80,6 +80,9 @@ function Header({ user }: { user: FbUser | null }) {
             <input aria-label="Search celebrities" placeholder="Find someone..." value={query} onChange={(e) => setQuery(e.target.value)} />
             <button type="submit" className="sr-only">Search</button>
           </form>
+          <button className="theme-toggle" type="button" aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} aria-pressed={theme === "light"} onClick={onToggleTheme} title={theme === "dark" ? "Light mode" : "Dark mode"}>
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <Link className="sign-in-link" to={user ? "/account" : "/login"}>{user ? (user.displayName || "Account") : "Sign in"}</Link>
           <button className="mobile-menu icon-button" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -1267,12 +1270,23 @@ function NotFound() {
 export default function App() {
   const [user, setUser] = useState<FbUser | null>(null);
   useEffect(() => { if (!auth) return; return onAuthStateChanged(auth, setUser); }, []);
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const current = document.documentElement.dataset.theme;
+    return current === "light" ? "light" : "dark";
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("cele-theme", theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f7f5f1" : "#0b0b0d");
+  }, [theme]);
+  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
   const items = seedCelebrities.filter((c) => c.profileStatus === "published");
 
   return (
     <div className="app">
       <a className="skip-link" href="#main">Skip to content</a>
-      <Header user={user} />
+      <Header user={user} theme={theme} onToggleTheme={toggleTheme} />
       <div id="main">
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -1296,6 +1310,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
